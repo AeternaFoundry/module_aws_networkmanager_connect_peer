@@ -15,5 +15,13 @@ resource "aws_networkmanager_connect_peer" "networkmanager_connect_peers" {
       peer_asn = bgp_options.value.peer_asn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

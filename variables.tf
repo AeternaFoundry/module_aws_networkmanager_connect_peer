@@ -12,6 +12,9 @@ Optional:
     - tags_all
     - bgp_options (block):
         - peer_asn (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -24,6 +27,10 @@ EOT
     tags_all              = optional(map(string))
     bgp_options = optional(object({
       peer_asn = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {
